@@ -1,0 +1,40 @@
+{
+  "http": {
+    "timeout_seconds": 15,
+    "user_agent": "Mozilla/5.0 (compatible; GovCrawler/1.0; +https://example.com)",
+    "headers": {}
+  },
+  "scheduler": {
+    "cron": "@every 30m"
+  },
+  "storage": {
+    "bolt_path": "./data/app.db"
+  },
+  "publishers": {
+    "console": { "enabled": true },
+    "webhook": { "enabled": false, "url": "", "headers": {}, "timeout_ms": 5000 },
+    "xhs": { "enabled": false, "app_key": "", "app_secret": "", "access_token": "", "note_template": "", "image_dir": "", "publish_draft": true }
+  },
+  "targets": [
+    {
+      "name": "国务院政策文件 - RSS 示例",
+      "type": "rss",
+      "url": "https://www.gov.cn/rss/policy.rss"
+    },
+    {
+      "name": "某市政府公告 - HTML 列表示例",
+      "type": "html",
+      "url": "https://www.example.gov.cn/xxgk/gsgg/",
+      "html": {
+        "item_selector": ".list li",
+        "link_selector": "a",
+        "title_selector": "a",
+        "time_selector": ".date",
+        "time_layout": "2006-01-02",
+        "content_selector": ".article-content",
+        "absolute_link_base": "https://www.example.gov.cn",
+        "fetch_item_content": true
+      }
+    }
+  ]
+}
